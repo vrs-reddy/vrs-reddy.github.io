@@ -11,10 +11,11 @@ const el=document.querySelector('#cases');cases.forEach(([cat,org,title,metric,d
 const skills={'Generative & Agentic AI':'LLMs, LangChain, LangGraph, LangSmith, RAG, MCP, Prompt Engineering','Machine learning & deep learning':'Scikit-learn, TensorFlow, Keras, PyTorch, Transformers, NLP, spaCy, NLTK','Data engineering & programming':'Python, SQL, Pandas, NumPy, Spark, Snowflake, Fabric, MySQL','Cloud & MLOps':'Azure, AWS, Databricks, FastAPI, Airflow, Docker, MLflow, CI/CD','Analytics & decision science':'Statistics, Forecasting, Matplotlib, Power BI, Excel, PowerPoint','Engineering & leadership':'Git, Jira, Stakeholder management, Cross-functional collaboration, Communication'};
 // One-row skill previews, recalculated whenever their container changes width.
 function compactSkills(row, values){
+ row.classList.add("compact-row");
  const chips=values.map(t=>{const x=document.createElement('span');x.className='tag';x.textContent=t;x.title=t;row.append(x);return x});
  const more=document.createElement('button');more.className='skill-more';more.type='button';more.textContent='+ All skills';more.setAttribute('aria-expanded','false');row.append(more);
  let expanded=false;
- function fit(){row.classList.toggle('expanded',expanded);chips.forEach(x=>x.hidden=false);more.hidden=true;if(expanded){more.hidden=false;more.textContent='Show less';return}const gap=parseFloat(getComputedStyle(row).columnGap)||0;const widths=chips.map(x=>x.getBoundingClientRect().width);const available=row.clientWidth;if(widths.reduce((a,b)=>a+b,0)+gap*Math.max(0,chips.length-1)<=available)return;more.hidden=false;more.textContent='+ All skills';const reserve=more.getBoundingClientRect().width+gap;let used=0,shown=0;chips.forEach((x,i)=>{if(shown===i&&used+widths[i]+reserve<=available){used+=widths[i]+gap;shown++}else{x.hidden=true}});more.title=`Show all ${values.length} skills (${values.length-shown} hidden)`;more.setAttribute('aria-label',more.title)}
+ function fit(){if(!row.clientWidth)return;row.classList.toggle('expanded',expanded);chips.forEach(x=>x.hidden=false);more.hidden=true;if(expanded){more.hidden=false;more.textContent='Show less';return}const gap=parseFloat(getComputedStyle(row).columnGap)||0;const widths=chips.map(x=>x.getBoundingClientRect().width);const available=row.clientWidth;if(widths.reduce((a,b)=>a+b,0)+gap*Math.max(0,chips.length-1)<=available)return;more.hidden=false;more.textContent='+ All skills';const reserve=more.getBoundingClientRect().width+gap;let used=0,shown=0;chips.forEach((x,i)=>{if(shown===i&&used+widths[i]+reserve<=available){used+=widths[i]+gap;shown++}else{x.hidden=true}});more.title=`Show all ${values.length} skills (${values.length-shown} hidden)`;more.setAttribute('aria-label',more.title)}
  more.onclick=()=>{expanded=!expanded;more.setAttribute('aria-expanded',String(expanded));fit()};new ResizeObserver(fit).observe(row);fit();
 }
 for(const [k,v] of Object.entries(skills)){const a=document.createElement('article');a.className='card';a.innerHTML=`<h3>${k}</h3><div class="skill-row"></div>`;document.querySelector('#skillgrid').append(a);compactSkills(a.querySelector('.skill-row'),v.split(', '))}
@@ -40,4 +41,79 @@ document.addEventListener('click',e=>{if(!e.target.closest('.filter'))closeMenus
 // Compact the project card tags as well as the expertise section.
 Array.from(el.children).forEach((card,i)=>{const row=card.querySelector('.tags');row.className='skill-row';row.replaceChildren();compactSkills(row,cases[i][6])});applyFilters();
 
-const root=document.documentElement;try{root.dataset.theme=localStorage.getItem('theme')||'dark'}catch{}document.querySelector('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch{}};document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('vrsreddy775@gmail.com');document.querySelector('#status').textContent='Email copied.'}catch{document.querySelector('#status').textContent='Email: vrsreddy775@gmail.com'}};
+const root=document.documentElement;try{root.dataset.theme=localStorage.getItem('theme')||'dark'}catch{}document.querySelector('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch{}};
+// Each navigation link opens a dedicated view; hash URLs support browser history.
+const views = [...document.querySelectorAll('main > section')];
+const navigation = [...document.querySelectorAll('nav a[href^="#"]')];
+function showView() {
+  const id = location.hash.slice(1);
+  const chosen = views.find(v => v.id === id) || views.find(v => v.id === 'home');
+  views.forEach(v => v.hidden = v !== chosen);
+  navigation.forEach(a => {
+    if (a.hash === '#' + chosen.id) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  closeMenus();
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+window.addEventListener('hashchange', showView);
+showView();
+
+// Career entries: two initial points, with remaining points inserted before the control.
+document.querySelectorAll('.job ul').forEach(list => {
+  const extra = [...list.children].slice(2);
+  if (!extra.length) return;
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'skill-more';
+  button.textContent = '+ Show more'; button.setAttribute('aria-expanded', 'false');
+  extra.forEach(li => li.hidden = true);
+  list.after(button);
+  button.onclick = () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    extra.forEach(li => li.hidden = expanded);
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.textContent = expanded ? '+ Show more' : 'Show less';
+  };
+});
+
+// Route previews keep each step and its incoming arrow together.
+document.querySelectorAll('.diagram').forEach((row, index) => {
+  row.replaceChildren();
+  const items = cases[index][5].map((step, i) => {
+    const item = document.createElement('span'); item.className = 'route-step';
+    if (i) { const arrow = document.createElement('span'); arrow.className = 'arrow'; arrow.textContent = '→'; arrow.setAttribute('aria-hidden','true'); item.append(arrow); }
+    const node = document.createElement('span'); node.className = 'node'; node.textContent = step; item.append(node); row.append(item); return item;
+  });
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'skill-more'; row.append(more);
+  let expanded = false;
+  function fit() {
+    if (!row.clientWidth) return;
+    row.classList.toggle('expanded', expanded);
+    items.forEach(item => item.hidden = false); more.hidden = true;
+    more.textContent = expanded ? 'Show less' : '+ Show more';
+    more.setAttribute('aria-expanded', String(expanded));
+    if (expanded) { more.hidden = false; return; }
+    const style = getComputedStyle(row), gap = parseFloat(style.columnGap) || 0;
+    const width = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const widths = items.map(item => item.getBoundingClientRect().width);
+    if (widths.reduce((a,b)=>a+b,0) + gap*(items.length-1) <= width) return;
+    more.hidden = false;
+    const limit = width - more.getBoundingClientRect().width - gap;
+    let used = 0, overflow = false;
+    items.forEach((item,i) => { if (overflow || used + widths[i] > limit) { item.hidden = true; overflow = true; } else used += widths[i] + gap; });
+  }
+  more.onclick = () => { expanded = !expanded; fit(); };
+  new ResizeObserver(fit).observe(row); fit();
+});
+
+// Copy email and announce a transient popup only after successful copying.
+let toastTimer;
+const toast = document.querySelector('#email-toast');
+document.querySelectorAll('[data-copy-email]').forEach(button => button.addEventListener('click', async event => {
+  event.preventDefault();
+  const email = 'vrsreddy775@gmail.com';
+  try { await navigator.clipboard.writeText(email); toast.textContent = 'Email copied'; }
+  catch { toast.textContent = 'Copy unavailable. Email: ' + email; }
+  toast.hidden = false; clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.hidden = true, 3500);
+}));

@@ -30,9 +30,25 @@ These case studies describe professional experience; this repository contains th
 - Business impact dashboard, expandable case studies and professional timeline.
 - Searchable multi-select filters for Company, Project Type, Project Name and Skills.
 - Combined project and expertise skill registry with duplicate removal.
-- Adaptive skill previews with `+ All skills` expansion.
+- Adaptive skill and route previews with expansion; compact career entries.
+- Dedicated hash-based views, icon-only footer and email clipboard popup.
 - PDF résumé, certifications, awards and professional links.
 - No framework, build step, package installation, backend or database required.
+
+## Tab navigation
+
+The About view is the default landing page. Impact, Case studies, Experience, Expertise, Credentials, Research, Writing and Contact each display their own section. Hash links support direct navigation and browser back/forward history. No page reload or backend is required.
+
+```mermaid
+flowchart LR
+    A[Navigation link] --> B[URL hash]
+    B --> C[View controller]
+    C --> D[Show selected section]
+    C --> E[Hide other sections]
+    C --> F[Highlight active navigation]
+```
+
+Career entries initially show two bullet points. Additional points expand above the Show less control. Project routes and skill tags fit a single row when collapsed and expand on demand. Email buttons copy the address and display a confirmation popup; a failure message appears if clipboard access is unavailable. The shared footer contains only five professional icons.
 
 ## Website architecture
 
@@ -46,6 +62,7 @@ flowchart TD
     J --> A[Case studies and expertise data]
     J --> F[Multi-select filters]
     J --> S[Responsive skill previews]
+    J --> V[Tab navigation]
     J --> T[Theme management]
     T <--> L[Browser local storage]
     A --> F
@@ -186,7 +203,7 @@ GitHub Pages republishes changes from the publishing branch. For README-only cha
 
 ## Publication notes
 
-Verify employer disclosure permissions and reported metrics, replace dummy certification and Medium links, and review the sample résumé. Research concepts and sample articles remain placeholders until completed. Do not publish confidential data, credentials or proprietary employer code. All files in a public repository are public.
+Verify employer disclosure permissions and reported metrics, replace dummy certification links and verify the Medium profile URL, and review the sample résumé. Research concepts and sample articles remain placeholders until completed. Do not publish confidential data, credentials or proprietary employer code. All files in a public repository are public.
 
 ## License
 

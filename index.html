@@ -18,6 +18,8 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Expertise</a>
         <a href="#credentials">Credentials</a>
+        <a href="#lab">Research</a>
+        <a href="#writing">Writing</a>
         <a href="#contact">Contact</a>
         <button id="theme" aria-label="Toggle color theme">☀ / ☾</button>
       </nav>
@@ -244,17 +246,20 @@
         <h2>Build meaningful AI systems together.</h2>
         <p class="lead">Connect with me about AI/ML engineering, data science and enterprise AI opportunities.</p>
         <div class="actions">
-          <a class="btn primary" href="mailto:vrsreddy775@gmail.com">Email me</a>
+          <button class="btn primary" type="button" data-copy-email>Email</button>
           <a class="btn" href="https://linkedin.com/in/vrs-reddy">LinkedIn ↗</a>
           <a class="btn" href="https://github.com/vrs-reddy">GitHub ↗</a>
-          <button id="copy">Copy email</button>
         </div>
-        <p id="status" role="status"></p>
       </section>
     </main>
-    <footer class="wrap">
-      Rajasekhara Reddy · Intelligence Engineering · Original portfolio template
+    <footer class="wrap social-footer" aria-label="Professional links">
+      <a href="mailto:vrsreddy775@gmail.com" aria-label="Email" title="Email" data-copy-email><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a href="https://linkedin.com/in/vrs-reddy" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg></a>
+      <a href="https://vrs-reddy.github.io/" aria-label="Website" title="Website" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+      <a href="https://github.com/vrs-reddy" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-2-7-2m14 4v-4c0-1-.3-2-1-2.5 4-.5 6-2 6-6 0-1.5-.5-3-1.5-4C20 3 19 2 19 2s-2 0-4 2a14 14 0 0 0-6 0C7 2 5 2 5 2S4 3 4.5 4.5C3.5 5.5 3 7 3 8.5c0 4 2 5.5 6 6-.7.5-1 1.5-1 2.5v4"/></svg></a>
+      <a href="https://medium.com/@vrsreddy775/about" aria-label="Medium" title="Medium" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="6" cy="12" rx="5" ry="6" fill="currentColor" stroke="none"/><ellipse cx="16" cy="12" rx="3" ry="6" fill="currentColor" stroke="none"/><ellipse cx="22" cy="12" rx="1" ry="5" fill="currentColor" stroke="none"/></svg></a>
     </footer>
+    <div id="email-toast" class="toast" role="status" hidden></div>
     <script src="assets/js/main.js"></script>
   </body>
 </html>
